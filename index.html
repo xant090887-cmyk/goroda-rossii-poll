@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Интерактив сессии — Цифровой жилой район | Ростелеком</title>
+  <style>
+    :root {
+      --bg: #0b1426;
+      --card: #13213c;
+      --card-hover: #1a2d52;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --orange: #ff4f12;
+      --orange-hover: #e03e06;
+      --purple: #7700ff;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1b2d52 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+    .src-badge {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .max-switch-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(119, 0, 255, 0.25), rgba(255, 79, 18, 0.2));
+      border: 1px solid rgba(119, 0, 255, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .max-switch-banner a {
+      color: #fff;
+      background: var(--purple);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+    .poll-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff8c66;
+      background: rgba(255, 79, 18, 0.14);
+      border: 1px solid rgba(255, 79, 18, 0.32);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 21px;
+      line-height: 1.32;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .subtext {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.38;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt-btn:hover, .opt-btn:active {
+      background: var(--card-hover);
+      border-color: var(--orange);
+      transform: translateY(-1px);
+    }
+    .opt-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 79, 18, 0.18);
+      color: #ff8c66;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .voted-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+    .res-item {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .res-item.my-choice {
+      border-color: var(--orange);
+      background: rgba(255, 79, 18, 0.08);
+    }
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .res-pct {
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #ff8559);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    .max-cta-card {
+      background: linear-gradient(135deg, #1b2847 0%, #241744 100%);
+      border: 1px solid rgba(119, 0, 255, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: auto;
+    }
+    .max-cta-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .max-cta-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand-pill"><span class="dot"></span>Ростелеком • Города России</div>
+      <div class="src-badge" id="srcBadge">Загрузка...</div>
+    </div>
+
+    <div class="max-switch-banner" id="maxSwitchBanner">
+      <span>Удобнее отвечать в мессенджере MAX?</span>
+      <a id="maxMiniAppLink" href="#" target="_blank" rel="noopener">Открыть в MAX</a>
+    </div>
+
+    <div id="mainContent"></div>
+
+    <div class="max-cta-card">
+      <div class="max-cta-title">Канал «ПроБизнес Урала» в MAX</div>
+      <div class="max-cta-desc">
+        Подпишитесь на канал, чтобы получить дополнительные материалы по итогам сессии и результаты голосований.
+      </div>
+      <a class="btn-primary" id="maxChannelBtn" href="#" target="_blank" rel="noopener">
+        Перейти в канал «ПроБизнес Урала» →
+      </a>
+    </div>
+
+    <div class="footer-note" id="footerNote"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app-core.js"></script>
+  <script>
+    (function () {
+      const CFG = window.APP_CONFIG;
+      const params = new URLSearchParams(window.location.search);
+      const isMaxEnv = params.get("src") === "max" || /Max|MAX/i.test(navigator.userAgent);
+      const voteSource = isMaxEnv ? "max" : "qr";
+
+      document.getElementById("srcBadge").textContent = isMaxEnv ? "MAX • Онлайн" : "Зал • Интерактив";
+      document.getElementById("maxChannelBtn").href = CFG.MAX_CHANNEL_URL || "https://max.ru/";
+      document.getElementById("footerNote").textContent =
+        (window.PollStore.mode === "cloud" ? "Синхронизация в реальном времени • " : "Демо-режим (локальный тест) • ") +
+        CFG.SESSION.meta;
+
+      if (!isMaxEnv && CFG.MAX_MINIAPP_URL) {
+        const banner = document.getElementById("maxSwitchBanner");
+        banner.style.display = "flex";
+        document.getElementById("maxMiniAppLink").href = CFG.MAX_MINIAPP_URL;
+      }
+
+      const mainEl = document.getElementById("mainContent");
+      let isSubmitting = false;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function render() {
+        const { state, votes, adjustments } = await window.PollStore.fetchAll();
+        const view = state.current_view || "welcome";
+
+        if (view === "welcome") {
+          mainEl.innerHTML = `
+            <div class="card">
+              <div class="poll-badge">Прямой эфир • Зал 3.10</div>
+              <h1>${escapeHtml(CFG.SESSION.title)}</h1>
+              <p class="subtext" style="margin-bottom: 12px;">${escapeHtml(CFG.SESSION.subtitle)}</p>
+              <p class="subtext">
+                Первый экспресс-опрос появится на этом экране автоматически после старта сессии — закрывать страницу не нужно.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        if (view === "outro") {
+          mainEl.innerHTML = `
+            <div class="card">
+              <div class="poll-badge">Спасибо за участие!</div>
+              <h1>Дискуссия завершена, рабочая группа запущена</h1>
+              <p class="subtext">
+                Благодарим за участие в голосованиях! Дополнительные материалы по итогам сессии мы опубликуем в канале «${escapeHtml(CFG.SESSION.channelName)}» в MAX.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const pollId = Number(state.active_poll) || 1;
+        const poll = CFG.POLLS.find((p) => p.id === pollId) || CFG.POLLS[0];
+        const myVotes = window.PollStore.getMyVotesMap();
+        const myChoice = myVotes[poll.id];
+        const hasVoted = typeof myChoice === "number";
+        const stats = window.PollStore.computePollStats(poll.id, votes, adjustments);
+
+        if (!hasVoted) {
+          const btnsHtml = poll.options
+            .map(
+              (opt, idx) => `
+              <button class="opt-btn" data-idx="${idx}">
+                <span class="opt-num">${idx + 1}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `
+            )
+            .join("");
+
+          mainEl.innerHTML = `
+            <div class="card">
+              <div class="poll-badge">${escapeHtml(poll.badge)}</div>
+              <h1>${escapeHtml(poll.question)}</h1>
+              <p class="subtext">Выберите один вариант ответа:</p>
+              <div class="options-list">${btnsHtml}</div>
+            </div>
+          `;
+
+          mainEl.querySelectorAll(".opt-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (isSubmitting) return;
+              isSubmitting = true;
+              const idx = Number(btn.getAttribute("data-idx"));
+              btn.style.borderColor = "#ff4f12";
+              btn.style.background = "rgba(255, 79, 18, 0.22)";
+              try {
+                await window.PollStore.submitVote(poll.id, idx, voteSource);
+                await render();
+              } catch (err) {
+                alert("Не удалось отправить голос. Проверьте интернет и попробуйте ещё раз.");
+              } finally {
+                isSubmitting = false;
+              }
+            });
+          });
+        } else {
+          const resultsHtml = poll.options
+            .map((opt, idx) => {
+              const isMine = idx === myChoice;
+              const pct = stats.percentages[idx];
+              return `
+                <div class="res-item ${isMine ? "my-choice" : ""}">
+                  <div class="res-top">
+                    <span>${escapeHtml(opt)} ${isMine ? "<strong>(Ваш выбор)</strong>" : ""}</span>
+                    <span class="res-pct">${pct}%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          mainEl.innerHTML = `
+            <div class="card">
+              <div class="poll-badge">${escapeHtml(poll.badge)}</div>
+              <h1>${escapeHtml(poll.question)}</h1>
+              <div class="voted-banner">✓ Ваш голос учтён!</div>
+              ${resultsHtml}
+            </div>
+          `;
+        }
+      }
+
+      render();
+      window.PollStore.subscribe(render);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экран зала 3.10 — Цифровой жилой район | Города России 2026</title>
+  <style>
+    :root {
+      --bg: #081021;
+      --panel: #101d38;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #9fb0cc;
+      --orange: #ff4f12;
+      --purple: #7700ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at 85% 15%, #1d2f5c 0%, var(--bg) 60%);
+      color: var(--text);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 48px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .rtk-tag {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+    .forum-tag {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+    .live-dot.demo {
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+    }
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 36px;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .qr-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .qr-box {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .qr-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .qr-sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .content-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255, 79, 18, 0.16);
+      border: 1px solid rgba(255, 79, 18, 0.4);
+      color: #ff9470;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-title {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 24px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+    .hero-meta {
+      font-size: 19px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--orange);
+      padding: 14px 20px;
+      border-radius: 10px;
+    }
+    .question-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+    .bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .bar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 16px 22px;
+    }
+    .bar-card.leader {
+      border-color: var(--orange);
+      background: rgba(255, 79, 18, 0.11);
+    }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+    .bar-label {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .bar-stats {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    .bar-pct {
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #ff885e);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hidden-bars-note {
+      margin-top: 8px;
+      font-size: 18px;
+      color: #ffb096;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-group">
+      <div class="rtk-tag">ПАО «Ростелеком»</div>
+      <div class="forum-tag" id="forumTitle">X Общероссийский форум «Города России»</div>
+    </div>
+    <div class="status-pill">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="statusText">Подключение...</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="qr-panel">
+      <div class="qr-box" id="qrcode"></div>
+      <div class="qr-title" id="qrTitle">Голосуйте с телефона</div>
+      <div class="qr-sub" id="qrSub">Сканируйте QR-код камерой или переходите в канал «ПроБизнес Урала» в MAX</div>
+    </div>
+
+    <div class="content-panel" id="screenContent"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app-core.js"></script>
+  <script>
+    (function () {
+      const CFG = window.APP_CONFIG;
+      document.getElementById("forumTitle").textContent = CFG.SESSION.forum;
+
+      const dotEl = document.getElementById("liveDot");
+      const statusEl = document.getElementById("statusText");
+      if (window.PollStore.mode === "cloud") {
+        statusEl.textContent = "LIVE • Зал 3.10 + MAX";
+      } else {
+        dotEl.classList.add("demo");
+        statusEl.textContent = "ДЕМО-РЕЖИМ (Локальный тест)";
+      }
+
+      // Автоматически формируем QR-код на index.html в той же папке
+      const audienceUrl = new URL("index.html?src=qr", window.location.href).href;
+      new QRCode(document.getElementById("qrcode"), {
+        text: audienceUrl,
+        width: 240,
+        height: 240,
+        colorDark: "#081021",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const contentEl = document.getElementById("screenContent");
+
+      async function render() {
+        const { state, votes, adjustments } = await window.PollStore.fetchAll();
+        const view = state.current_view || "welcome";
+
+        if (view === "welcome") {
+          document.getElementById("qrTitle").textContent = "Включайтесь в интерактив";
+          document.getElementById("qrSub").textContent = "Наведите камеру телефона на QR-код, чтобы участвовать в опросах сессии";
+          contentEl.innerHTML = `
+            <div class="badge">Практическая сессия</div>
+            <div class="hero-title">${escapeHtml(CFG.SESSION.title)}</div>
+            <div class="hero-sub">${escapeHtml(CFG.SESSION.subtitle)}</div>
+            <div class="hero-meta">${escapeHtml(CFG.SESSION.meta)}</div>
+          `;
+          return;
+        }
+
+        if (view === "outro") {
+          document.getElementById("qrTitle").textContent = "«ПроБизнес Урала» в MAX";
+          document.getElementById("qrSub").textContent = "Дополнительные материалы по итогам сессии и результаты опросов";
+          contentEl.innerHTML = `
+            <div class="badge">Итог сессии</div>
+            <div class="hero-title">Старт региональной рабочей группы «Цифровой жилой район»</div>
+            <div class="hero-sub">Формирование единого регионального стандарта цифровой инфраструктуры жилых районов и пилотные площадки КРТ в 2027 году.</div>
+            <div class="hero-meta">Подписывайтесь на канал «${escapeHtml(CFG.SESSION.channelName)}» в MAX — там появятся дополнительные материалы по итогам сессии.</div>
+          `;
+          return;
+        }
+
+        const pollId = Number(state.active_poll) || 1;
+        const poll = CFG.POLLS.find((p) => p.id === pollId) || CFG.POLLS[0];
+        const stats = window.PollStore.computePollStats(poll.id, votes, adjustments);
+        const showResults = Boolean(state.show_results);
+
+        document.getElementById("qrTitle").textContent = showResults ? "Итоги голосования" : "Идёт голосование!";
+        document.getElementById("qrSub").textContent = "Сканируйте QR-код или голосуйте в канале «ПроБизнес Урала» в MAX";
+
+        const maxVal = Math.max(...stats.totals);
+
+        const barsHtml = poll.options
+          .map((opt, idx) => {
+            const pct = showResults ? stats.percentages[idx] : 0;
+            const cnt = stats.totals[idx];
+            const isLeader = showResults && stats.grandTotal > 0 && cnt === maxVal;
+            return `
+              <div class="bar-card ${isLeader ? "leader" : ""}">
+                <div class="bar-header">
+                  <div class="bar-label">${idx + 1}. ${escapeHtml(opt)}</div>
+                  <div class="bar-stats" style="opacity: ${showResults ? 1 : 0.25};">
+                    <span class="bar-pct">${showResults ? pct + "%" : "—%"}</span>
+                  </div>
+                </div>
+                <div class="track">
+                  <div class="fill" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        contentEl.innerHTML = `
+          <div class="badge">${escapeHtml(poll.badge)}</div>
+          <div class="question-title">${escapeHtml(poll.question)}</div>
+          <div class="bars-wrap">${barsHtml}</div>
+          ${!showResults ? '<div class="hidden-bars-note">Голосование открыто — проценты появятся на экране по команде модераторов</div>' : ""}
+        `;
+      }
+
+      render();
+      window.PollStore.subscribe(render);
+    })();
+  </script>
+</body>
+</html>
