@@ -4,86 +4,120 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Пульт модератора — Города России 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --orange: #ff4f12;
-      --blue: #2563eb;
-      --green: #059669;
+      --bg: #0A251F;
+      --card: #10362D;
+      --card-inner: #0A251F;
+      --border: rgba(255, 247, 178, 0.22);
+      --text: #FFFCEF;
+      --muted: #B6D3C3;
+      --cream: #FFF7B2;
+      --pine: #065341;
       --red: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #075743 0%, var(--bg) 55%);
+      min-height: 100vh;
       color: var(--text);
       padding: 18px 16px 40px;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
     .hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    h1 { font-size: 20px; }
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hdr-logo {
+      height: 34px;
+      width: auto;
+    }
+    h1 { font-size: 19px; color: var(--cream); font-weight: 800; }
     .mode-tag {
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 252, 239, 0.1);
+      border: 1px solid var(--border);
     }
+    .mode-tag.live {
+      background: rgba(255, 247, 178, 0.16);
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+    .diag-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: rgba(10, 37, 31, 0.85);
+    }
+    .diag-box.ok { border-color: rgba(166, 212, 181, 0.6); background: rgba(7, 103, 79, 0.45); color: #e2f5e9; }
+    .diag-box.err { border-color: rgba(252, 165, 165, 0.7); background: rgba(185, 28, 28, 0.35); color: #fee2e2; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     }
     .card h2 {
-      font-size: 15px;
+      font-size: 13px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      letter-spacing: 0.06em;
+      color: var(--cream);
       margin-bottom: 12px;
+      font-weight: 800;
     }
     .btn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 10px;
     }
     .ctrl-btn {
-      background: #0f172a;
+      background: var(--card-inner);
       border: 1.5px solid var(--border);
-      color: #fff;
+      color: var(--text);
       padding: 13px 14px;
       border-radius: 12px;
+      font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
       transition: 0.15s;
     }
-    .ctrl-btn:hover { border-color: var(--orange); }
+    .ctrl-btn:hover { border-color: var(--cream); }
     .ctrl-btn.active {
-      background: rgba(255, 79, 18, 0.18);
-      border-color: var(--orange);
-      box-shadow: 0 0 0 1px var(--orange);
+      background: var(--cream);
+      color: var(--pine);
+      border-color: var(--cream);
     }
     .ctrl-btn small {
       display: block;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--muted);
       margin-top: 3px;
       font-size: 12px;
     }
+    .ctrl-btn.active small { color: #1b5c4a; }
     .links-row {
       display: flex;
       flex-wrap: wrap;
@@ -91,65 +125,70 @@
     }
     .link-pill {
       display: inline-block;
-      background: #0f172a;
+      background: var(--card-inner);
       border: 1px solid var(--border);
-      color: #93c5fd;
+      color: var(--cream);
       text-decoration: none;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
     }
+    .link-pill:hover { border-color: var(--cream); }
     .stat-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 247, 178, 0.14);
       font-size: 14px;
     }
     .stat-row:last-child { border-bottom: none; }
     .adj-input {
       width: 74px;
-      background: #0f172a;
+      background: var(--card-inner);
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--cream);
       padding: 6px 8px;
       border-radius: 8px;
       font-size: 14px;
+      font-weight: 700;
       text-align: center;
     }
     .action-btn {
-      background: var(--orange);
-      color: #fff;
+      background: var(--cream);
+      color: var(--pine);
       border: none;
       padding: 10px 16px;
       border-radius: 10px;
+      font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .action-btn.danger { background: var(--red); }
-    .action-btn.secondary { background: #334155; }
+    .action-btn.danger { background: var(--red); color: #fff; }
+    .action-btn.secondary { background: rgba(255, 252, 239, 0.14); color: var(--text); }
     .pin-box {
       max-width: 360px;
       margin: 60px auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 26px 24px;
       text-align: center;
     }
+    .pin-box img { height: 42px; margin-bottom: 14px; }
     .pin-box input {
       width: 100%;
       padding: 12px;
       margin: 14px 0;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0f172a;
-      color: #fff;
+      background: var(--card-inner);
+      color: var(--cream);
       font-size: 18px;
+      font-weight: 700;
       text-align: center;
     }
   </style>
@@ -157,7 +196,6 @@
 <body>
   <div class="wrap" id="appRoot"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app-core.js"></script>
   <script>
@@ -165,6 +203,8 @@
       const CFG = window.APP_CONFIG;
       const root = document.getElementById("appRoot");
       let savedPin = sessionStorage.getItem("rtk_admin_pin") || "";
+      let statusBanner = { type: "", text: "Подключение к базе данных..." };
+      let currentPollId = 1;
 
       function escapeHtml(str) {
         return String(str)
@@ -174,11 +214,21 @@
           .replace(/"/g, "&quot;");
       }
 
+      function setBanner(type, text) {
+        statusBanner = { type, text };
+        const el = document.getElementById("diagBox");
+        if (el) {
+          el.className = "diag-box " + type;
+          el.textContent = text;
+        }
+      }
+
       function renderLogin() {
         root.innerHTML = `
           <div class="pin-box">
-            <h2>Пульт управления экраном</h2>
-            <p style="color:#94a3b8; font-size:13px; margin-top:6px;">Введите PIN-код (по умолчанию: 2026)</p>
+            <img src="logo-forum-short.png" alt="Города России 2026" />
+            <h2 style="color:#FFF7B2; font-size:18px;">Пульт управления экраном</h2>
+            <p style="color:#B6D3C3; font-size:13px; margin-top:6px;">Введите PIN-код (по умолчанию: 2026)</p>
             <input type="password" id="pinInput" placeholder="PIN" inputmode="numeric" />
             <button class="action-btn" style="width:100%;" id="pinSubmit">Войти</button>
           </div>
@@ -190,7 +240,8 @@
           if (val === CFG.ADMIN_PIN) {
             savedPin = val;
             sessionStorage.setItem("rtk_admin_pin", val);
-            renderDashboard();
+            renderShell();
+            refreshData(true);
           } else {
             alert("Неверный PIN-код");
           }
@@ -199,48 +250,23 @@
         inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
       }
 
-      async function renderDashboard() {
-        const { state, votes, adjustments } = await window.PollStore.fetchAll();
-        const curView = state.current_view;
-        const curPollId = Number(state.active_poll) || 1;
-        const curShowRes = Boolean(state.show_results);
-
-        const activePollObj = CFG.POLLS.find((p) => p.id === curPollId) || CFG.POLLS[0];
-        const stats = window.PollStore.computePollStats(curPollId, votes, adjustments);
-
-        const isActive = (v, p, r) => {
-          if (v !== curView) return false;
-          if (v !== "poll") return true;
-          return p === curPollId && r === curShowRes;
-        };
-
-        const optionsStatsHtml = activePollObj.options
-          .map((opt, idx) => `
-            <div class="stat-row">
-              <div style="flex:1;">
-                <strong>${idx + 1}.</strong> ${escapeHtml(opt)}
-                <div style="font-size:12px; color:#94a3b8; margin-top:2px;">
-                  Зал QR: ${stats.qrCounts[idx]} • MAX (ссылка): ${stats.maxCounts[idx]} • Итого: <strong>${stats.totals[idx]} (${stats.percentages[idx]}%)</strong>
-                </div>
-              </div>
-              <div>
-                <div style="font-size:11px; color:#94a3b8; text-align:center; margin-bottom:2px;">+ из поста MAX</div>
-                <input type="number" min="0" class="adj-input" data-adj-idx="${idx}" value="${stats.adj[idx] || 0}" />
-              </div>
-            </div>
-          `)
-          .join("");
-
+      function renderShell() {
+        const isLive = window.PollStore.mode === "cloud";
         root.innerHTML = `
           <div class="hdr">
-            <h1>Пульт сессии • Зал 3.10</h1>
-            <span class="mode-tag">${window.PollStore.mode === "cloud" ? "● LIVE Supabase" : "● Демо-режим (локально)"}</span>
+            <div class="hdr-left">
+              <img class="hdr-logo" src="logo-forum-short.png" alt="Города России 2026" />
+              <h1>Пульт • Зал 3.10</h1>
+            </div>
+            <span class="mode-tag ${isLive ? "live" : ""}">${isLive ? "● LIVE Supabase (REST)" : "● Демо-режим (локально)"}</span>
           </div>
+
+          <div class="diag-box ${statusBanner.type}" id="diagBox">${escapeHtml(statusBanner.text)}</div>
 
           <div class="card">
             <h2>Быстрые ссылки для проверки и эфира</h2>
             <div class="links-row">
-              <a class="link-pill" href="screen.html" target="_blank">Открыть экран зала (screen.html) ↗</a>
+              <a class="link-pill" href="screen.html" target="_blank">Экран зала (screen.html) ↗</a>
               <a class="link-pill" href="index.html?src=qr" target="_blank">Телефон (QR зала) ↗</a>
               <a class="link-pill" href="index.html?src=max" target="_blank">Телефон (из MAX ?src=max) ↗</a>
             </div>
@@ -248,52 +274,24 @@
 
           <div class="card">
             <h2>1. Управление экраном зала и телефонами</h2>
-            <div class="btn-grid">
-              <button class="ctrl-btn ${isActive("welcome", 1, false) ? "active" : ""}" data-cmd="welcome|1|false">
-                Заставка сессии
-                <small>12:00 • Приветственный экран + QR</small>
-              </button>
-
-              <button class="ctrl-btn ${isActive("poll", 1, false) ? "active" : ""}" data-cmd="poll|1|false">
-                Опрос №1 — Идёт голосование
-                <small>12:03 • Сбор голосов (проценты скрыты)</small>
-              </button>
-              <button class="ctrl-btn ${isActive("poll", 1, true) ? "active" : ""}" data-cmd="poll|1|true">
-                Опрос №1 — Показать итоги!
-                <small>12:20 • Вывод процентов на экран</small>
-              </button>
-
-              <button class="ctrl-btn ${isActive("poll", 2, false) ? "active" : ""}" data-cmd="poll|2|false">
-                Опрос №2 — Идёт голосование
-                <small>12:22 • За что платит житель</small>
-              </button>
-              <button class="ctrl-btn ${isActive("poll", 2, true) ? "active" : ""}" data-cmd="poll|2|true">
-                Опрос №2 — Показать итоги!
-                <small>12:45 • Вывод процентов на экран</small>
-              </button>
-
-              <button class="ctrl-btn ${isActive("poll", 3, false) ? "active" : ""}" data-cmd="poll|3|false">
-                Опрос №3 — Идёт голосование
-                <small>12:47 • Кому нужен ИИ завтра</small>
-              </button>
-              <button class="ctrl-btn ${isActive("poll", 3, true) ? "active" : ""}" data-cmd="poll|3|true">
-                Опрос №3 — Показать итоги!
-                <small>13:05 • Вывод процентов на экран</small>
-              </button>
-
-              <button class="ctrl-btn ${isActive("outro", 3, true) ? "active" : ""}" data-cmd="outro|3|true">
-                Финальная заставка
-                <small>13:27 • Рабочая группа + канал MAX</small>
-              </button>
+            <div class="btn-grid" id="cmdGrid">
+              <button class="ctrl-btn" data-cmd="welcome|1|false">Заставка сессии<small>12:00 • Приветственный экран + QR</small></button>
+              <button class="ctrl-btn" data-cmd="poll|1|false">Опрос №1 — Идёт голосование<small>12:03 • Сбор голосов (проценты скрыты)</small></button>
+              <button class="ctrl-btn" data-cmd="poll|1|true">Опрос №1 — Показать итоги!<small>12:20 • Вывод процентов на экран</small></button>
+              <button class="ctrl-btn" data-cmd="poll|2|false">Опрос №2 — Идёт голосование<small>12:22 • За что платит житель</small></button>
+              <button class="ctrl-btn" data-cmd="poll|2|true">Опрос №2 — Показать итоги!<small>12:45 • Вывод процентов на экран</small></button>
+              <button class="ctrl-btn" data-cmd="poll|3|false">Опрос №3 — Идёт голосование<small>12:47 • Кому нужен ИИ завтра</small></button>
+              <button class="ctrl-btn" data-cmd="poll|3|true">Опрос №3 — Показать итоги!<small>13:05 • Вывод процентов на экран</small></button>
+              <button class="ctrl-btn" data-cmd="outro|3|true">Финальная заставка<small>13:27 • Рабочая группа + канал MAX</small></button>
             </div>
           </div>
 
           <div class="card">
-            <h2>2. Статистика Опроса №${curPollId} (Всего голосов: ${stats.grandTotal})</h2>
-            ${optionsStatsHtml}
+            <h2 id="statsTitle">2. Статистика Опроса</h2>
+            <div id="statsBody">Загрузка данных...</div>
             <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
               <button class="action-btn" id="saveAdjBtn">Применить цифры из MAX</button>
-              <button class="action-btn secondary" id="resetCurrentBtn">Сбросить Опрос №${curPollId}</button>
+              <button class="action-btn secondary" id="resetCurrentBtn">Сбросить текущий опрос</button>
               <button class="action-btn danger" id="resetAllBtn">Сбросить ВСЕ опросы</button>
             </div>
           </div>
@@ -302,11 +300,13 @@
         root.querySelectorAll("[data-cmd]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const [v, p, r] = btn.getAttribute("data-cmd").split("|");
+            setBanner("", "Отправка команды в базу данных...");
             try {
               await window.PollStore.adminSetState(savedPin, v, Number(p), r === "true");
-              await renderDashboard();
+              await refreshData(true);
+              setBanner("ok", "Команда выполнена: " + btn.firstChild.textContent.trim() + " (" + new Date().toLocaleTimeString() + ")");
             } catch (e) {
-              alert("Ошибка: " + e.message);
+              setBanner("err", "ОШИБКА при переключении: " + (e.message || e));
             }
           });
         });
@@ -316,21 +316,24 @@
           root.querySelectorAll("[data-adj-idx]").forEach((inp) => {
             vals[Number(inp.getAttribute("data-adj-idx"))] = Number(inp.value) || 0;
           });
+          setBanner("", "Сохранение цифр из MAX...");
           try {
-            await window.PollStore.adminSetAdjustments(savedPin, curPollId, vals);
-            await renderDashboard();
+            await window.PollStore.adminSetAdjustments(savedPin, currentPollId, vals);
+            await refreshData(true);
+            setBanner("ok", "Цифры из MAX применены для Опроса №" + currentPollId);
           } catch (e) {
-            alert("Ошибка: " + e.message);
+            setBanner("err", "ОШИБКА сохранения MAX: " + (e.message || e));
           }
         });
 
         document.getElementById("resetCurrentBtn").addEventListener("click", async () => {
-          if (!confirm(`Точно обнулить голоса в Опросе №${curPollId}?`)) return;
+          if (!confirm("Точно обнулить голоса в Опросе №" + currentPollId + "?")) return;
           try {
-            await window.PollStore.adminResetVotes(savedPin, curPollId);
-            await renderDashboard();
+            await window.PollStore.adminResetVotes(savedPin, currentPollId);
+            await refreshData(true);
+            setBanner("ok", "Голоса в Опросе №" + currentPollId + " обнулены.");
           } catch (e) {
-            alert("Ошибка: " + e.message);
+            setBanner("err", "ОШИБКА сброса: " + (e.message || e));
           }
         });
 
@@ -338,21 +341,75 @@
           if (!confirm("Точно удалить ВСЕ тестовые голоса по всем трём опросам?")) return;
           try {
             await window.PollStore.adminResetVotes(savedPin, 0);
-            await renderDashboard();
+            await refreshData(true);
+            setBanner("ok", "Все тестовые голоса удалены.");
           } catch (e) {
-            alert("Ошибка: " + e.message);
+            setBanner("err", "ОШИБКА сброса: " + (e.message || e));
           }
         });
       }
 
+      async function refreshData(forceInputs) {
+        let data;
+        try {
+          data = await window.PollStore.fetchAll();
+          if (statusBanner.type === "" || statusBanner.type === "err") {
+            setBanner("ok", "Связь с Supabase установлена (" + window.PollStore.endpoint + ")");
+          }
+        } catch (err) {
+          setBanner("err", "НЕТ СВЯЗИ С SUPABASE: " + (err.message || err));
+          return;
+        }
+
+        const { state, votes, adjustments } = data;
+        const curView = state.current_view || "welcome";
+        const curPollId = Number(state.active_poll) || 1;
+        const curShowRes = Boolean(state.show_results);
+        currentPollId = curPollId;
+
+        root.querySelectorAll("[data-cmd]").forEach((btn) => {
+          const [v, p, r] = btn.getAttribute("data-cmd").split("|");
+          const active = v === curView && (v !== "poll" || (Number(p) === curPollId && (r === "true") === curShowRes));
+          btn.classList.toggle("active", active);
+        });
+
+        const activePollObj = CFG.POLLS.find((p) => p.id === curPollId) || CFG.POLLS[0];
+        const stats = window.PollStore.computePollStats(curPollId, votes, adjustments);
+
+        document.getElementById("statsTitle").textContent =
+          "2. Статистика Опроса №" + curPollId + " (Всего голосов: " + stats.grandTotal + ")";
+
+        const isEditingInput = document.activeElement && document.activeElement.classList.contains("adj-input");
+        if (!forceInputs && isEditingInput) return;
+
+        const statsBody = document.getElementById("statsBody");
+        statsBody.innerHTML = activePollObj.options
+          .map((opt, idx) => `
+            <div class="stat-row">
+              <div style="flex:1;">
+                <strong>${idx + 1}.</strong> ${escapeHtml(opt)}
+                <div style="font-size:12px; color:#B6D3C3; margin-top:2px;">
+                  Зал QR: ${stats.qrCounts[idx]} • MAX (ссылка): ${stats.maxCounts[idx]} • Итого: <strong style="color:#FFF7B2;">${stats.totals[idx]} (${stats.percentages[idx]}%)</strong>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px; color:#B6D3C3; text-align:center; margin-bottom:2px;">+ из поста MAX</div>
+                <input type="number" min="0" class="adj-input" data-adj-idx="${idx}" value="${stats.adj[idx] || 0}" />
+              </div>
+            </div>
+          `)
+          .join("");
+      }
+
       if (savedPin === CFG.ADMIN_PIN) {
-        renderDashboard();
+        renderShell();
+        refreshData(true);
       } else {
         renderLogin();
       }
       window.PollStore.subscribe(() => {
-        if (savedPin === CFG.ADMIN_PIN) renderDashboard();
-      });
+        if (savedPin === CFG.ADMIN_PIN) refreshData(false);
+      }, 3000);
     })();
   </script>
 </body>

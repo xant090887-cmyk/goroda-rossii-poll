@@ -1,14 +1,17 @@
-// Общая логика синхронизации (Supabase Realtime + авто-резерв LocalStorage/BroadcastChannel)
+// Прямая работа с Supabase REST API через встроенный fetch() — без внешних CDN-библиотек
 (function () {
-  const CFG = window.APP_CONFIG;
-  const isSupabaseConfigured = Boolean(
-    CFG.SUPABASE_URL &&
-    CFG.SUPABASE_ANON_KEY &&
-    CFG.SUPABASE_URL.startsWith("http")
+  const CFG = window.APP_CONFIG || {};
+  const rawUrl = String(CFG.SUPABASE_URL || "").trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+  const apiKey = String(CFG.SUPABASE_ANON_KEY || "").trim();
+
+  const isCloudConfigured = Boolean(
+    rawUrl.startsWith("http") &&
+    apiKey.length > 15 &&
+    !apiKey.includes("ВСТАВЬТЕ")
   );
 
-  const LOCAL_KEY = "rtk_goroda_rossii_2026_state_v1";
-  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rtk_poll_sync") : null;
+  const LOCAL_KEY = "rtk_goroda_rossii_2026_state_v4";
+  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rtk_poll_sync_v4") : null;
 
   function getDefaultLocalData() {
     return {
@@ -18,7 +21,7 @@
         show_results: false,
         updated_at: new Date().toISOString()
       },
-      votes: [], // { poll_id, option_idx, source, device_id }
+      votes: [],
       adjustments: {
         1: [0, 0, 0, 0],
         2: [0, 0, 0, 0],
@@ -31,8 +34,7 @@
     try {
       const raw = localStorage.getItem(LOCAL_KEY);
       if (!raw) return getDefaultLocalData();
-      const parsed = JSON.parse(raw);
-      return Object.assign(getDefaultLocalData(), parsed);
+      return Object.assign(getDefaultLocalData(), JSON.parse(raw));
     } catch (e) {
       return getDefaultLocalData();
     }
@@ -43,13 +45,51 @@
     if (channel) channel.postMessage({ type: "sync", ts: Date.now() });
   }
 
-  let sb = null;
-  if (isSupabaseConfigured && window.supabase) {
-    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  function buildHeaders(extra) {
+    const h = {
+      "apikey": apiKey,
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    };
+    if (apiKey.startsWith("eyJ")) {
+      h["Authorization"] = "Bearer " + apiKey;
+    }
+    return Object.assign(h, extra || {});
+  }
+
+  async function sbFetch(path, options) {
+    const url = rawUrl + "/rest/v1/" + path;
+    const opts = Object.assign({ method: "GET", cache: "no-store" }, options || {});
+    opts.headers = buildHeaders(opts.headers);
+
+    let res;
+    try {
+      res = await fetch(url, opts);
+    } catch (netErr) {
+      throw new Error("Нет соединения с Supabase (" + (netErr.message || "ошибка сети / блокировка") + ")");
+    }
+
+    const text = await res.text();
+    let json = null;
+    if (text) {
+      try { json = JSON.parse(text); } catch (e) { json = null; }
+    }
+
+    if (!res.ok) {
+      const msg = (json && (json.message || json.error || json.hint || json.details)) || text || ("HTTP " + res.status);
+      const err = new Error("HTTP " + res.status + ": " + msg);
+      err.status = res.status;
+      err.code = json && json.code;
+      throw err;
+    }
+
+    return json;
   }
 
   window.PollStore = {
-    mode: sb ? "cloud" : "demo",
+    mode: isCloudConfigured ? "cloud" : "demo",
+    endpoint: rawUrl,
+    lastError: null,
 
     getDeviceId() {
       let id = localStorage.getItem("rtk_device_id");
@@ -85,7 +125,8 @@
     },
 
     async fetchAll() {
-      if (!sb) {
+      if (!isCloudConfigured) {
+        this.lastError = null;
         const local = readLocal();
         return {
           state: local.state,
@@ -94,26 +135,34 @@
         };
       }
 
-      const [stRes, vtRes, adjRes] = await Promise.all([
-        sb.from("session_state").select("*").eq("id", 1).single(),
-        sb.from("poll_votes").select("poll_id, option_idx, source, device_id"),
-        sb.from("poll_adjustments").select("poll_id, option_idx, extra_votes")
-      ]);
+      try {
+        const [stArr, vtArr, adjArr] = await Promise.all([
+          sbFetch("session_state?id=eq.1&select=*"),
+          sbFetch("poll_votes?select=poll_id,option_idx,source,device_id"),
+          sbFetch("poll_adjustments?select=poll_id,option_idx,extra_votes")
+        ]);
 
-      const adjustments = { 1: [0, 0, 0, 0], 2: [0, 0, 0, 0], 3: [0, 0, 0, 0] };
-      if (adjRes.data) {
-        adjRes.data.forEach((r) => {
-          if (adjustments[r.poll_id] && r.option_idx >= 0 && r.option_idx < 4) {
-            adjustments[r.poll_id][r.option_idx] = r.extra_votes || 0;
-          }
-        });
+        const adjustments = { 1: [0, 0, 0, 0], 2: [0, 0, 0, 0], 3: [0, 0, 0, 0] };
+        if (Array.isArray(adjArr)) {
+          adjArr.forEach((r) => {
+            if (adjustments[r.poll_id] && r.option_idx >= 0 && r.option_idx < 4) {
+              adjustments[r.poll_id][r.option_idx] = r.extra_votes || 0;
+            }
+          });
+        }
+
+        const stateRow = Array.isArray(stArr) && stArr.length > 0 ? stArr[0] : getDefaultLocalData().state;
+        this.lastError = null;
+
+        return {
+          state: stateRow,
+          votes: Array.isArray(vtArr) ? vtArr : [],
+          adjustments
+        };
+      } catch (err) {
+        this.lastError = err.message || String(err);
+        throw err;
       }
-
-      return {
-        state: stRes.data || getDefaultLocalData().state,
-        votes: vtRes.data || [],
-        adjustments
-      };
     },
 
     computePollStats(pollId, votes, adjustments) {
@@ -155,7 +204,7 @@
 
     async submitVote(pollId, optionIdx, source) {
       const deviceId = this.getDeviceId();
-      if (!sb) {
+      if (!isCloudConfigured) {
         const local = readLocal();
         const exists = local.votes.some((v) => v.poll_id === pollId && v.device_id === deviceId);
         if (!exists) {
@@ -171,23 +220,29 @@
         return { ok: true };
       }
 
-      const { error } = await sb.from("poll_votes").insert({
-        poll_id: pollId,
-        option_idx: optionIdx,
-        source: source || "qr",
-        device_id: deviceId
-      });
-
-      // Код 23505 = устройство уже проголосовало в этом опросе
-      if (error && error.code !== "23505") {
-        throw error;
+      try {
+        await sbFetch("poll_votes", {
+          method: "POST",
+          headers: { "Prefer": "return=minimal" },
+          body: JSON.stringify({
+            poll_id: pollId,
+            option_idx: optionIdx,
+            source: source || "qr",
+            device_id: deviceId
+          })
+        });
+      } catch (err) {
+        if (err.code !== "23505" && err.status !== 409) {
+          throw err;
+        }
       }
+
       this.setMyVoteLocal(pollId, optionIdx);
       return { ok: true };
     },
 
     async adminSetState(pin, view, activePoll, showResults) {
-      if (!sb) {
+      if (!isCloudConfigured) {
         if (pin !== CFG.ADMIN_PIN) throw new Error("Неверный PIN-код");
         const local = readLocal();
         local.state = {
@@ -199,33 +254,40 @@
         writeLocal(local);
         return;
       }
-      const { error } = await sb.rpc("admin_set_state", {
-        p_pin: pin,
-        p_view: view,
-        p_poll: activePoll,
-        p_show_results: showResults
+
+      await sbFetch("rpc/admin_set_state", {
+        method: "POST",
+        body: JSON.stringify({
+          p_pin: pin,
+          p_view: view,
+          p_poll: activePoll,
+          p_show_results: showResults
+        })
       });
-      if (error) throw error;
     },
 
     async adminSetAdjustments(pin, pollId, adjArray) {
-      if (!sb) {
+      const clean = adjArray.map((n) => Math.max(0, parseInt(n, 10) || 0));
+      if (!isCloudConfigured) {
         if (pin !== CFG.ADMIN_PIN) throw new Error("Неверный PIN-код");
         const local = readLocal();
-        local.adjustments[pollId] = adjArray.map((n) => Math.max(0, parseInt(n, 10) || 0));
+        local.adjustments[pollId] = clean;
         writeLocal(local);
         return;
       }
-      const { error } = await sb.rpc("admin_set_adjustments", {
-        p_pin: pin,
-        p_poll_id: pollId,
-        p_adj: adjArray.map((n) => Math.max(0, parseInt(n, 10) || 0))
+
+      await sbFetch("rpc/admin_set_adjustments", {
+        method: "POST",
+        body: JSON.stringify({
+          p_pin: pin,
+          p_poll_id: pollId,
+          p_adj: clean
+        })
       });
-      if (error) throw error;
     },
 
     async adminResetVotes(pin, pollId) {
-      if (!sb) {
+      if (!isCloudConfigured) {
         if (pin !== CFG.ADMIN_PIN) throw new Error("Неверный PIN-код");
         const local = readLocal();
         if (pollId === 0) {
@@ -239,16 +301,19 @@
         this.clearMyVotesLocal(pollId);
         return;
       }
-      const { error } = await sb.rpc("admin_reset_votes", {
-        p_pin: pin,
-        p_poll_id: pollId
+
+      await sbFetch("rpc/admin_reset_votes", {
+        method: "POST",
+        body: JSON.stringify({
+          p_pin: pin,
+          p_poll_id: pollId
+        })
       });
-      if (error) throw error;
       this.clearMyVotesLocal(pollId);
     },
 
-    subscribe(onChange) {
-      if (!sb) {
+    subscribe(onChange, intervalMs) {
+      if (!isCloudConfigured) {
         window.addEventListener("storage", (e) => {
           if (e.key === LOCAL_KEY) onChange();
         });
@@ -258,14 +323,7 @@
         return;
       }
 
-      sb.channel("rtk-live-session")
-        .on("postgres_changes", { event: "*", schema: "public", table: "session_state" }, onChange)
-        .on("postgres_changes", { event: "*", schema: "public", table: "poll_votes" }, onChange)
-        .on("postgres_changes", { event: "*", schema: "public", table: "poll_adjustments" }, onChange)
-        .subscribe();
-
-      // Страховочный опрос раз в 4 секунды на случай нестабильного Wi-Fi на площадке
-      setInterval(onChange, 4000);
+      setInterval(onChange, intervalMs || 2500);
     }
   };
 })();

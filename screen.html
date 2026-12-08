@@ -4,179 +4,225 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Экран зала 3.10 — Цифровой жилой район | Города России 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #081021;
-      --panel: #101d38;
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #ffffff;
-      --muted: #9fb0cc;
-      --orange: #ff4f12;
-      --purple: #7700ff;
+      --emerald-top: #07674F;
+      --emerald-deep: #0E342B;
+      --panel: rgba(8, 42, 34, 0.80);
+      --panel-light: #FFFCEF;
+      --border: rgba(255, 247, 178, 0.24);
+      --cream: #FFF7B2;
+      --mint: #A6D4B5;
+      --text: #FFFCEF;
+      --muted: #CFE3D7;
+      --pine: #065341;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at 85% 15%, #1d2f5c 0%, var(--bg) 60%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--emerald-deep);
+      background-image: url("bg-forum.jpg");
+      background-size: cover;
+      background-position: center;
       color: var(--text);
       height: 100vh;
       width: 100vw;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 34px 48px;
+      padding: 30px 48px 34px;
     }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .logo-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
-    .rtk-tag {
-      background: var(--orange);
-      color: #fff;
+    .forum-logo-hdr {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+    .divider-v {
+      width: 1.5px;
+      height: 36px;
+      background: rgba(255, 247, 178, 0.35);
+    }
+    .rtk-pill {
+      background: rgba(255, 252, 239, 0.12);
+      border: 1.5px solid rgba(255, 247, 178, 0.4);
+      color: var(--cream);
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 8px 16px;
-      border-radius: 10px;
-    }
-    .forum-tag {
-      font-size: 18px;
-      color: var(--muted);
-      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
     }
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(8, 42, 34, 0.78);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 15px;
+      font-weight: 600;
       color: var(--muted);
     }
     .live-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      background: var(--cream);
+      box-shadow: 0 0 10px var(--cream);
     }
     .live-dot.demo {
       background: #f59e0b;
       box-shadow: 0 0 10px #f59e0b;
     }
+    .live-dot.err {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
     .grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 36px;
+      grid-template-columns: 370px 1fr;
+      gap: 32px;
       align-items: stretch;
       min-height: 0;
     }
     .qr-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: var(--panel-light);
+      color: var(--pine);
       border-radius: 28px;
-      padding: 28px;
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
     }
     .qr-box {
       background: #ffffff;
-      padding: 18px;
+      border: 3px solid var(--emerald-top);
+      padding: 16px;
       border-radius: 22px;
       margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      width: 274px;
+      height: 274px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box img {
+      width: 236px;
+      height: 236px;
+      display: block;
     }
     .qr-title {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--pine);
       margin-bottom: 8px;
-      line-height: 1.25;
+      line-height: 1.22;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
     .qr-sub {
       font-size: 16px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 8px;
+      color: #275346;
+      line-height: 1.42;
+      font-weight: 500;
     }
     .content-panel {
       background: var(--panel);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border);
       border-radius: 28px;
-      padding: 36px 42px;
+      padding: 36px 44px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
     }
     .badge {
       display: inline-block;
       align-self: flex-start;
-      background: rgba(255, 79, 18, 0.16);
-      border: 1px solid rgba(255, 79, 18, 0.4);
-      color: #ff9470;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 7px 16px;
-      border-radius: 10px;
-      margin-bottom: 18px;
+      background: var(--cream);
+      color: var(--pine);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+    }
+    .hero-logo-full {
+      max-height: 120px;
+      width: auto;
+      align-self: flex-start;
+      margin-bottom: 22px;
     }
     .hero-title {
-      font-size: 44px;
-      font-weight: 800;
-      line-height: 1.18;
-      margin-bottom: 18px;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.16;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
     .hero-sub {
-      font-size: 24px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 28px;
+      font-size: 23px;
+      color: var(--text);
+      line-height: 1.38;
+      font-weight: 500;
+      margin-bottom: 26px;
     }
     .hero-meta {
-      font-size: 19px;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 4px solid var(--orange);
-      padding: 14px 20px;
+      font-size: 18px;
+      color: var(--cream);
+      background: rgba(255, 247, 178, 0.10);
+      border-left: 4px solid var(--cream);
+      padding: 13px 20px;
       border-radius: 10px;
+      font-weight: 600;
     }
     .question-title {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 24px;
+      line-height: 1.26;
+      color: var(--cream);
+      margin-bottom: 22px;
     }
     .bars-wrap {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
     .bar-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 252, 239, 0.06);
+      border: 1.5px solid rgba(255, 247, 178, 0.20);
       border-radius: 18px;
-      padding: 16px 22px;
+      padding: 15px 22px;
+      transition: border-color 0.3s ease, background 0.3s ease;
     }
     .bar-card.leader {
-      border-color: var(--orange);
-      background: rgba(255, 79, 18, 0.11);
+      border-color: var(--cream);
+      background: rgba(255, 247, 178, 0.14);
     }
     .bar-header {
       display: flex;
@@ -189,6 +235,7 @@
       font-size: 20px;
       font-weight: 600;
       line-height: 1.3;
+      color: var(--text);
     }
     .bar-stats {
       display: flex;
@@ -196,27 +243,27 @@
       white-space: nowrap;
     }
     .bar-pct {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 900;
-      color: #fff;
+      color: var(--cream);
     }
     .track {
       width: 100%;
       height: 14px;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 252, 239, 0.14);
       border-radius: 999px;
       overflow: hidden;
     }
     .fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--orange), #ff885e);
+      background: linear-gradient(90deg, var(--mint), var(--cream));
       border-radius: 999px;
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hidden-bars-note {
-      margin-top: 8px;
-      font-size: 18px;
-      color: #ffb096;
+      margin-top: 12px;
+      font-size: 17px;
+      color: var(--mint);
       font-weight: 600;
     }
   </style>
@@ -224,8 +271,9 @@
 <body>
   <div class="header">
     <div class="logo-group">
-      <div class="rtk-tag">ПАО «Ростелеком»</div>
-      <div class="forum-tag" id="forumTitle">X Общероссийский форум «Города России»</div>
+      <img class="forum-logo-hdr" src="logo-forum-short.png" alt="Города России 2026 Екатеринбург" />
+      <div class="divider-v"></div>
+      <div class="rtk-pill">ПАО «Ростелеком» • Зал 3.10</div>
     </div>
     <div class="status-pill">
       <span class="live-dot" id="liveDot"></span>
@@ -237,40 +285,32 @@
     <div class="qr-panel">
       <div class="qr-box" id="qrcode"></div>
       <div class="qr-title" id="qrTitle">Голосуйте с телефона</div>
-      <div class="qr-sub" id="qrSub">Сканируйте QR-код камерой или переходите в канал «ПроБизнес Урала» в MAX</div>
+      <div class="qr-sub" id="qrSub">Наведите камеру на QR-код или участвуйте в канале «ПроБизнес Урала» в MAX</div>
     </div>
 
     <div class="content-panel" id="screenContent"></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="config.js"></script>
   <script src="app-core.js"></script>
   <script>
     (function () {
       const CFG = window.APP_CONFIG;
-      document.getElementById("forumTitle").textContent = CFG.SESSION.forum;
-
       const dotEl = document.getElementById("liveDot");
       const statusEl = document.getElementById("statusText");
-      if (window.PollStore.mode === "cloud") {
-        statusEl.textContent = "LIVE • Зал 3.10 + MAX";
-      } else {
-        dotEl.classList.add("demo");
-        statusEl.textContent = "ДЕМО-РЕЖИМ (Локальный тест)";
-      }
+      const qrBox = document.getElementById("qrcode");
 
-      // Автоматически формируем QR-код на index.html в той же папке
       const audienceUrl = new URL("index.html?src=qr", window.location.href).href;
-      new QRCode(document.getElementById("qrcode"), {
-        text: audienceUrl,
-        width: 240,
-        height: 240,
-        colorDark: "#081021",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.M
-      });
+      const qrImg = document.createElement("img");
+      qrImg.alt = "QR-код голосования";
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=065341&bgcolor=ffffff&data=" + encodeURIComponent(audienceUrl);
+      qrImg.onerror = function () {
+        if (!qrImg.dataset.fallback) {
+          qrImg.dataset.fallback = "1";
+          qrImg.src = "https://quickchart.io/qr?size=240&dark=065341&light=ffffff&text=" + encodeURIComponent(audienceUrl);
+        }
+      };
+      qrBox.appendChild(qrImg);
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
@@ -293,14 +333,25 @@
       const contentEl = document.getElementById("screenContent");
 
       async function render() {
-        const { state, votes, adjustments } = await window.PollStore.fetchAll();
+        let data;
+        try {
+          data = await window.PollStore.fetchAll();
+          dotEl.className = window.PollStore.mode === "cloud" ? "live-dot" : "live-dot demo";
+          statusEl.textContent = window.PollStore.mode === "cloud" ? "LIVE • Зал 3.10 + MAX" : "ДЕМО-РЕЖИМ (Локальный тест)";
+        } catch (err) {
+          dotEl.className = "live-dot err";
+          statusEl.textContent = "Ошибка связи: " + (err.message || err);
+          return;
+        }
+
+        const { state, votes, adjustments } = data;
         const view = state.current_view || "welcome";
 
         if (view === "welcome") {
           document.getElementById("qrTitle").textContent = "Включайтесь в интерактив";
-          document.getElementById("qrSub").textContent = "Наведите камеру телефона на QR-код, чтобы участвовать в опросах сессии";
+          document.getElementById("qrSub").textContent = "Наведите камеру телефона на QR-код, чтобы участвовать в экспресс-опросах сессии";
           contentEl.innerHTML = `
-            <div class="badge">Практическая сессия</div>
+            <img class="hero-logo-full" src="logo-forum-full.png" alt="10 лет Города России 2026" />
             <div class="hero-title">${escapeHtml(CFG.SESSION.title)}</div>
             <div class="hero-sub">${escapeHtml(CFG.SESSION.subtitle)}</div>
             <div class="hero-meta">${escapeHtml(CFG.SESSION.meta)}</div>
@@ -310,11 +361,12 @@
 
         if (view === "outro") {
           document.getElementById("qrTitle").textContent = "«ПроБизнес Урала» в MAX";
-          document.getElementById("qrSub").textContent = "Дополнительные материалы по итогам сессии и результаты опросов";
+          document.getElementById("qrSub").textContent = "Дополнительные материалы по итогам сессии и результаты голосований";
           contentEl.innerHTML = `
+            <img class="hero-logo-full" src="logo-forum-full.png" alt="10 лет Города России 2026" />
             <div class="badge">Итог сессии</div>
-            <div class="hero-title">Старт региональной рабочей группы «Цифровой жилой район»</div>
-            <div class="hero-sub">Формирование единого регионального стандарта цифровой инфраструктуры жилых районов и пилотные площадки КРТ в 2027 году.</div>
+            <div class="hero-title" style="font-size:34px;">Старт региональной рабочей группы «Цифровой жилой район»</div>
+            <div class="hero-sub" style="font-size:21px;">Формирование единого регионального стандарта цифровой инфраструктуры жилых районов и пилотные площадки КРТ в 2027 году.</div>
             <div class="hero-meta">Подписывайтесь на канал «${escapeHtml(CFG.SESSION.channelName)}» в MAX — там появятся дополнительные материалы по итогам сессии.</div>
           `;
           return;
@@ -339,7 +391,7 @@
               <div class="bar-card ${isLeader ? "leader" : ""}">
                 <div class="bar-header">
                   <div class="bar-label">${idx + 1}. ${escapeHtml(opt)}</div>
-                  <div class="bar-stats" style="opacity: ${showResults ? 1 : 0.25};">
+                  <div class="bar-stats" style="opacity: ${showResults ? 1 : 0.28};">
                     <span class="bar-pct">${showResults ? pct + "%" : "—%"}</span>
                   </div>
                 </div>
@@ -360,7 +412,7 @@
       }
 
       render();
-      window.PollStore.subscribe(render);
+      window.PollStore.subscribe(render, 2000);
     })();
   </script>
 </body>

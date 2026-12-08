@@ -4,7 +4,8 @@
 // ============================================================================
 
 window.APP_CONFIG = {
-  // 1. ДАННЫЕ SUPABASE
+  // 1. ДАННЫЕ SUPABASE (ваши текущие ключи уже вписаны)
+  // Если создадите новый проект в Supabase — замените две строки ниже:
   SUPABASE_URL: "https://rwuqmluwjbsgaqwtayhi.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_W64dkGlCmoXymaztHgfEJA_TEpFnfm3",
 
@@ -14,8 +15,7 @@ window.APP_CONFIG = {
   // 3. ССЫЛКИ НА КАНАЛ «ПРОБИЗНЕС УРАЛА» В МЕССЕНДЖЕРЕ MAX
   MAX_CHANNEL_URL: "https://max.ru/join/cwB0gGHCs0iAmS_O_wNYXwCZu3mf3MlWwoOtDPT2NjQ",
 
-  // (Опционально) Если зарегистрируете мини-приложение / бота в MAX, вставьте его ссылку сюда.
-  // Если оставить пустым — всё будет работать напрямую через встроенный браузер MAX.
+  // (Опционально) Ссылка на мини-приложение в MAX. Если пусто — кнопка скрыта.
   MAX_MINIAPP_URL: "",
 
   // 4. ПАРАМЕТРЫ СЕССИИ

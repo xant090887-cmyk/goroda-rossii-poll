@@ -1,5 +1,5 @@
 -- ============================================================================
--- SQL-СКРИПТ ДЛЯ НАСТРОЙКИ БАЗЫ ДАННЫХ В SUPABASE (SQL Editor -> New query -> Run)
+-- SQL-СКРИПТ ДЛЯ НАСТРОЙКИ БАЗЫ ДАННЫХ В SUPABASE (безопасен при повторном запуске)
 -- ============================================================================
 
 -- 1. Таблица текущего состояния экрана и активного опроса
@@ -40,26 +40,29 @@ select p, o, 0
 from generate_series(1, 3) as p, generate_series(0, 3) as o
 on conflict (poll_id, option_idx) do nothing;
 
--- 4. Включаем Row Level Security и настраиваем права доступа
+-- 4. Row Level Security и явные права доступа для публичного ключа (anon)
 alter table public.session_state enable row level security;
 alter table public.poll_votes enable row level security;
 alter table public.poll_adjustments enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on public.session_state to anon, authenticated;
+grant select, insert on public.poll_votes to anon, authenticated;
+grant select on public.poll_adjustments to anon, authenticated;
+
 drop policy if exists "Public read session_state" on public.session_state;
-create policy "Public read session_state" on public.session_state for select using (true);
+create policy "Public read session_state" on public.session_state for select to anon, authenticated using (true);
 
 drop policy if exists "Public read poll_votes" on public.poll_votes;
-create policy "Public read poll_votes" on public.poll_votes for select using (true);
+create policy "Public read poll_votes" on public.poll_votes for select to anon, authenticated using (true);
 
 drop policy if exists "Public insert poll_votes" on public.poll_votes;
-create policy "Public insert poll_votes" on public.poll_votes for insert with check (true);
+create policy "Public insert poll_votes" on public.poll_votes for insert to anon, authenticated with check (true);
 
 drop policy if exists "Public read poll_adjustments" on public.poll_adjustments;
-create policy "Public read poll_adjustments" on public.poll_adjustments for select using (true);
+create policy "Public read poll_adjustments" on public.poll_adjustments for select to anon, authenticated using (true);
 
--- 5. Защищённые PIN-кодом функции для пульта модератора (admin.html)
--- ВНИМАНИЕ: Если поменяете ADMIN_PIN в config.js, замените '2026' в строках ниже!
-
+-- 5. Функции пульта модератора (защищены PIN-кодом 2026)
 create or replace function public.admin_set_state(
   p_pin text,
   p_view text,
@@ -68,17 +71,19 @@ create or replace function public.admin_set_state(
 ) returns void
 language plpgsql
 security definer
+set search_path = public
 as $$
 begin
   if p_pin <> '2026' then
     raise exception 'Неверный PIN-код модератора';
   end if;
-  update public.session_state
-  set current_view = p_view,
-      active_poll = p_poll,
-      show_results = p_show_results,
-      updated_at = now()
-  where id = 1;
+  insert into public.session_state (id, current_view, active_poll, show_results, updated_at)
+  values (1, p_view, p_poll, p_show_results, now())
+  on conflict (id) do update
+  set current_view = excluded.current_view,
+      active_poll = excluded.active_poll,
+      show_results = excluded.show_results,
+      updated_at = now();
 end;
 $$;
 
@@ -89,6 +94,7 @@ create or replace function public.admin_set_adjustments(
 ) returns void
 language plpgsql
 security definer
+set search_path = public
 as $$
 begin
   if p_pin <> '2026' then
@@ -105,18 +111,19 @@ $$;
 
 create or replace function public.admin_reset_votes(
   p_pin text,
-  p_poll_id int -- 0 = сбросить все опросы, 1/2/3 = конкретный опрос
+  p_poll_id int
 ) returns void
 language plpgsql
 security definer
+set search_path = public
 as $$
 begin
   if p_pin <> '2026' then
     raise exception 'Неверный PIN-код модератора';
   end if;
   if p_poll_id = 0 then
-    delete from public.poll_votes;
-    update public.poll_adjustments set extra_votes = 0;
+    delete from public.poll_votes where true;
+    update public.poll_adjustments set extra_votes = 0 where true;
   else
     delete from public.poll_votes where poll_id = p_poll_id;
     update public.poll_adjustments set extra_votes = 0 where poll_id = p_poll_id;
@@ -124,7 +131,9 @@ begin
 end;
 $$;
 
--- 6. Включаем мгновенную трансляцию изменений (Supabase Realtime)
-alter publication supabase_realtime add table public.session_state;
-alter publication supabase_realtime add table public.poll_votes;
-alter publication supabase_realtime add table public.poll_adjustments;
+grant execute on function public.admin_set_state(text, text, int, boolean) to anon, authenticated;
+grant execute on function public.admin_set_adjustments(text, int, int[]) to anon, authenticated;
+grant execute on function public.admin_reset_votes(text, int) to anon, authenticated;
+
+-- 6. Обновляем кэш схемы PostgREST, чтобы API увидел функции мгновенно
+notify pgrst, 'reload schema';

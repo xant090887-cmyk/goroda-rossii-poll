@@ -3,24 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Интерактив сессии — Цифровой жилой район | Ростелеком</title>
+  <title>Интерактив сессии — Цифровой жилой район | Города России 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1426;
-      --card: #13213c;
-      --card-hover: #1a2d52;
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --orange: #ff4f12;
-      --orange-hover: #e03e06;
-      --purple: #7700ff;
-      --green: #10b981;
+      --emerald-top: #07674F;
+      --emerald-deep: #0E342B;
+      --emerald-dark: #0A251F;
+      --card: rgba(9, 44, 36, 0.88);
+      --card-light: #FFFCEF;
+      --border: rgba(255, 247, 178, 0.22);
+      --border-strong: rgba(255, 247, 178, 0.55);
+      --cream: #FFF7B2;
+      --cream-hover: #F5EA8F;
+      --mint: #A6D4B5;
+      --text: #FFFCEF;
+      --muted: #CBE0D3;
+      --pine-text: #065341;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #1b2d52 0%, var(--bg) 65%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--emerald-deep);
+      background-image:
+        linear-gradient(155deg, rgba(7, 103, 79, 0.92) 0%, rgba(14, 52, 43, 0.94) 55%, rgba(17, 43, 37, 0.97) 100%),
+        url("bg-forum.jpg");
+      background-size: cover;
+      background-position: right bottom;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -30,7 +42,7 @@
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: 16px 16px 32px;
+      padding: 16px 16px 28px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -39,82 +51,52 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange);
-      box-shadow: 0 0 8px var(--orange);
+    .forum-logo {
+      height: 36px;
+      width: auto;
+      display: block;
     }
     .src-badge {
       font-size: 11px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 5px 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      background: rgba(255, 247, 178, 0.12);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
       border-radius: 999px;
-    }
-    .max-switch-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(90deg, rgba(119, 0, 255, 0.25), rgba(255, 79, 18, 0.2));
-      border: 1px solid rgba(119, 0, 255, 0.45);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-    }
-    .max-switch-banner a {
-      color: #fff;
-      background: var(--purple);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
       white-space: nowrap;
-      font-size: 12px;
     }
     .card {
       background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
       margin-bottom: 14px;
     }
     .poll-badge {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ff8c66;
-      background: rgba(255, 79, 18, 0.14);
-      border: 1px solid rgba(255, 79, 18, 0.32);
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pine-text);
+      background: var(--cream);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: 21px;
-      line-height: 1.32;
-      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--cream);
       margin-bottom: 10px;
     }
     .subtext {
@@ -131,11 +113,12 @@
     .opt-btn {
       width: 100%;
       text-align: left;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 252, 239, 0.06);
+      border: 1.5px solid rgba(255, 247, 178, 0.24);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 14px 15px;
       color: var(--text);
+      font-family: inherit;
       font-size: 15px;
       line-height: 1.38;
       font-weight: 500;
@@ -147,8 +130,8 @@
       -webkit-tap-highlight-color: transparent;
     }
     .opt-btn:hover, .opt-btn:active {
-      background: var(--card-hover);
-      border-color: var(--orange);
+      background: rgba(255, 247, 178, 0.16);
+      border-color: var(--cream);
       transform: translateY(-1px);
     }
     .opt-num {
@@ -156,9 +139,9 @@
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: rgba(255, 79, 18, 0.18);
-      color: #ff8c66;
-      font-weight: 700;
+      background: rgba(255, 247, 178, 0.18);
+      color: var(--cream);
+      font-weight: 800;
       font-size: 13px;
       display: flex;
       align-items: center;
@@ -169,25 +152,35 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
+      background: rgba(166, 212, 181, 0.16);
+      border: 1px solid rgba(166, 212, 181, 0.55);
+      color: var(--cream);
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       margin-top: 14px;
+    }
+    .err-banner {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(252, 165, 165, 0.55);
+      color: #fee2e2;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
     }
     .res-item {
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: rgba(255, 252, 239, 0.05);
+      border: 1px solid rgba(255, 247, 178, 0.16);
+      border-radius: 13px;
       padding: 11px 13px;
     }
     .res-item.my-choice {
-      border-color: var(--orange);
-      background: rgba(255, 79, 18, 0.08);
+      border-color: var(--cream);
+      background: rgba(255, 247, 178, 0.12);
     }
     .res-top {
       display: flex;
@@ -199,62 +192,64 @@
       margin-bottom: 8px;
     }
     .res-pct {
-      font-weight: 800;
-      color: #fff;
-      font-size: 15px;
+      font-weight: 900;
+      color: var(--cream);
+      font-size: 16px;
       white-space: nowrap;
     }
     .bar-track {
       width: 100%;
       height: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 252, 239, 0.14);
       border-radius: 999px;
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--orange), #ff8559);
+      background: linear-gradient(90deg, var(--mint), var(--cream));
       border-radius: 999px;
       transition: width 0.45s ease;
     }
     .max-cta-card {
-      background: linear-gradient(135deg, #1b2847 0%, #241744 100%);
-      border: 1px solid rgba(119, 0, 255, 0.45);
-      border-radius: 18px;
+      background: var(--card-light);
+      color: var(--pine-text);
+      border-radius: 20px;
       padding: 18px;
       margin-top: auto;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     }
     .max-cta-title {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 6px;
-      color: #fff;
+      color: var(--pine-text);
     }
     .max-cta-desc {
       font-size: 13px;
       line-height: 1.45;
-      color: #cbd5e1;
+      color: #2c5246;
       margin-bottom: 14px;
     }
     .btn-primary {
       display: block;
       width: 100%;
       text-align: center;
-      background: var(--orange);
-      color: #fff;
+      background: var(--emerald-top);
+      color: var(--cream);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       padding: 13px 16px;
       border-radius: 12px;
       border: none;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-primary:hover { background: #05523e; }
     .footer-note {
       text-align: center;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--mint);
+      opacity: 0.85;
       margin-top: 14px;
     }
   </style>
@@ -262,15 +257,11 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <div class="brand-pill"><span class="dot"></span>Ростелеком • Города России</div>
+      <img class="forum-logo" src="logo-forum-short.png" alt="Города России 2026" />
       <div class="src-badge" id="srcBadge">Загрузка...</div>
     </div>
 
-    <div class="max-switch-banner" id="maxSwitchBanner">
-      <span>Удобнее отвечать в мессенджере MAX?</span>
-      <a id="maxMiniAppLink" href="#" target="_blank" rel="noopener">Открыть в MAX</a>
-    </div>
-
+    <div class="err-banner" id="errBanner"></div>
     <div id="mainContent"></div>
 
     <div class="max-cta-card">
@@ -286,7 +277,6 @@
     <div class="footer-note" id="footerNote"></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app-core.js"></script>
   <script>
@@ -296,20 +286,15 @@
       const isMaxEnv = params.get("src") === "max" || /Max|MAX/i.test(navigator.userAgent);
       const voteSource = isMaxEnv ? "max" : "qr";
 
-      document.getElementById("srcBadge").textContent = isMaxEnv ? "MAX • Онлайн" : "Зал • Интерактив";
+      document.getElementById("srcBadge").textContent = isMaxEnv ? "MAX • Онлайн" : "Зал 3.10 • Интерактив";
       document.getElementById("maxChannelBtn").href = CFG.MAX_CHANNEL_URL || "https://max.ru/";
       document.getElementById("footerNote").textContent =
-        (window.PollStore.mode === "cloud" ? "Синхронизация в реальном времени • " : "Демо-режим (локальный тест) • ") +
-        CFG.SESSION.meta;
-
-      if (!isMaxEnv && CFG.MAX_MINIAPP_URL) {
-        const banner = document.getElementById("maxSwitchBanner");
-        banner.style.display = "flex";
-        document.getElementById("maxMiniAppLink").href = CFG.MAX_MINIAPP_URL;
-      }
+        "ПАО «Ростелеком» • " + CFG.SESSION.meta;
 
       const mainEl = document.getElementById("mainContent");
+      const errBanner = document.getElementById("errBanner");
       let isSubmitting = false;
+      let lastSignature = "";
 
       function escapeHtml(str) {
         return String(str)
@@ -319,9 +304,28 @@
           .replace(/"/g, "&quot;");
       }
 
-      async function render() {
-        const { state, votes, adjustments } = await window.PollStore.fetchAll();
+      async function render(force) {
+        let data;
+        try {
+          data = await window.PollStore.fetchAll();
+          errBanner.style.display = "none";
+        } catch (err) {
+          errBanner.textContent = "Ошибка загрузки опроса: " + (err.message || err);
+          errBanner.style.display = "block";
+          return;
+        }
+
+        const { state, votes, adjustments } = data;
         const view = state.current_view || "welcome";
+        const pollId = Number(state.active_poll) || 1;
+        const myVotes = window.PollStore.getMyVotesMap();
+        const myChoice = myVotes[pollId];
+        const hasVoted = typeof myChoice === "number";
+        const stats = window.PollStore.computePollStats(pollId, votes, adjustments);
+
+        const sig = JSON.stringify({ view, pollId, hasVoted, myChoice, pct: stats.percentages });
+        if (!force && sig === lastSignature) return;
+        lastSignature = sig;
 
         if (view === "welcome") {
           mainEl.innerHTML = `
@@ -350,12 +354,7 @@
           return;
         }
 
-        const pollId = Number(state.active_poll) || 1;
         const poll = CFG.POLLS.find((p) => p.id === pollId) || CFG.POLLS[0];
-        const myVotes = window.PollStore.getMyVotesMap();
-        const myChoice = myVotes[poll.id];
-        const hasVoted = typeof myChoice === "number";
-        const stats = window.PollStore.computePollStats(poll.id, votes, adjustments);
 
         if (!hasVoted) {
           const btnsHtml = poll.options
@@ -383,13 +382,14 @@
               if (isSubmitting) return;
               isSubmitting = true;
               const idx = Number(btn.getAttribute("data-idx"));
-              btn.style.borderColor = "#ff4f12";
-              btn.style.background = "rgba(255, 79, 18, 0.22)";
+              btn.style.borderColor = "#FFF7B2";
+              btn.style.background = "rgba(255, 247, 178, 0.25)";
               try {
                 await window.PollStore.submitVote(poll.id, idx, voteSource);
-                await render();
+                await render(true);
               } catch (err) {
-                alert("Не удалось отправить голос. Проверьте интернет и попробуйте ещё раз.");
+                errBanner.textContent = "Не удалось отправить голос: " + (err.message || err);
+                errBanner.style.display = "block";
               } finally {
                 isSubmitting = false;
               }
@@ -425,8 +425,8 @@
         }
       }
 
-      render();
-      window.PollStore.subscribe(render);
+      render(true);
+      window.PollStore.subscribe(() => render(false), 2500);
     })();
   </script>
 </body>
