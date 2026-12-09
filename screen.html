@@ -172,34 +172,56 @@
       letter-spacing: 0.05em;
     }
     .hero-logo-full {
-      max-height: 120px;
+      max-height: clamp(72px, 10vh, 108px);
       width: auto;
       align-self: flex-start;
-      margin-bottom: 22px;
-    }
-    .hero-title {
-      font-size: 40px;
-      font-weight: 900;
-      line-height: 1.16;
-      color: var(--cream);
-      text-transform: uppercase;
       margin-bottom: 16px;
     }
+    .hero-title {
+      font-size: clamp(28px, 2.7vw, 39px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
     .hero-sub {
-      font-size: 23px;
+      font-size: clamp(17px, 1.5vw, 22px);
       color: var(--text);
-      line-height: 1.38;
+      line-height: 1.36;
       font-weight: 500;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
     .hero-meta {
-      font-size: 18px;
+      font-size: clamp(15px, 1.25vw, 18px);
       color: var(--cream);
       background: rgba(255, 247, 178, 0.10);
       border-left: 4px solid var(--cream);
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 10px;
       font-weight: 600;
+    }
+    .partners-bar {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      background: rgba(255, 252, 239, 0.96);
+      border: 1.5px solid rgba(255, 247, 178, 0.72);
+      border-radius: 18px;
+      padding: 14px 28px;
+      align-self: flex-start;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    }
+    .partners-bar img {
+      height: clamp(34px, 4.4vh, 46px);
+      width: auto;
+      display: block;
+    }
+    .partners-divider {
+      width: 1.5px;
+      height: clamp(30px, 4vh, 42px);
+      background: rgba(6, 83, 65, 0.24);
     }
     .question-title {
       font-size: 29px;
@@ -355,6 +377,11 @@
             <div class="hero-title">${escapeHtml(CFG.SESSION.title)}</div>
             <div class="hero-sub">${escapeHtml(CFG.SESSION.subtitle)}</div>
             <div class="hero-meta">${escapeHtml(CFG.SESSION.meta)}</div>
+            <div class="partners-bar">
+              <img src="logo-rtk.png" alt="ПАО «Ростелеком»" />
+              <div class="partners-divider"></div>
+              <img src="logo-dr.png" alt="Деловая Россия — Свердловское региональное отделение" />
+            </div>
           `;
           return;
         }
@@ -363,11 +390,16 @@
           document.getElementById("qrTitle").textContent = "«ПроБизнес Урала» в MAX";
           document.getElementById("qrSub").textContent = "Дополнительные материалы по итогам сессии и результаты голосований";
           contentEl.innerHTML = `
-            <img class="hero-logo-full" src="logo-forum-full.png" alt="10 лет Города России 2026" />
-            <div class="badge">Итог сессии</div>
-            <div class="hero-title" style="font-size:34px;">Старт региональной рабочей группы «Цифровой жилой район»</div>
-            <div class="hero-sub" style="font-size:21px;">Формирование единого регионального стандарта цифровой инфраструктуры жилых районов и пилотные площадки КРТ в 2027 году.</div>
+            <img class="hero-logo-full" style="max-height:clamp(62px,8.5vh,92px); margin-bottom:12px;" src="logo-forum-full.png" alt="10 лет Города России 2026" />
+            <div class="badge" style="margin-bottom:14px;">Итог сессии</div>
+            <div class="hero-title" style="font-size:clamp(24px,2.3vw,33px); margin-bottom:12px;">Старт региональной рабочей группы «Цифровой жилой район»</div>
+            <div class="hero-sub" style="font-size:clamp(16px,1.35vw,20px); margin-bottom:16px;">Формирование единого регионального стандарта цифровой инфраструктуры жилых районов и пилотные площадки КРТ в 2027 году.</div>
             <div class="hero-meta">Подписывайтесь на канал «${escapeHtml(CFG.SESSION.channelName)}» в MAX — там появятся дополнительные материалы по итогам сессии.</div>
+            <div class="partners-bar">
+              <img src="logo-rtk.png" alt="ПАО «Ростелеком»" />
+              <div class="partners-divider"></div>
+              <img src="logo-dr.png" alt="Деловая Россия — Свердловское региональное отделение" />
+            </div>
           `;
           return;
         }

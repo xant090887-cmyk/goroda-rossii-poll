@@ -245,6 +245,28 @@
       cursor: pointer;
     }
     .btn-primary:hover { background: #05523e; }
+    .partners-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 12px;
+      background: #FFFCEF;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .partners-bar img {
+      height: 28px;
+      max-width: 44%;
+      object-fit: contain;
+      display: block;
+    }
+    .partners-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(6, 83, 65, 0.22);
+      flex-shrink: 0;
+    }
     .footer-note {
       text-align: center;
       font-size: 11px;
@@ -318,9 +340,15 @@
         const { state, votes, adjustments } = data;
         const view = state.current_view || "welcome";
         const pollId = Number(state.active_poll) || 1;
-        const myVotes = window.PollStore.getMyVotesMap();
-        const myChoice = myVotes[pollId];
-        const hasVoted = typeof myChoice === "number";
+        const deviceId = window.PollStore.getDeviceId();
+        const serverVote = votes.find(
+          (v) => Number(v.poll_id) === pollId && v.device_id === deviceId
+        );
+        const hasVoted = Boolean(serverVote);
+        const myChoice = serverVote ? Number(serverVote.option_idx) : null;
+        if (!hasVoted) {
+          window.PollStore.clearMyVotesLocal(pollId);
+        }
         const stats = window.PollStore.computePollStats(pollId, votes, adjustments);
 
         const sig = JSON.stringify({ view, pollId, hasVoted, myChoice, pct: stats.percentages });
@@ -336,6 +364,11 @@
               <p class="subtext">
                 Первый экспресс-опрос появится на этом экране автоматически после старта сессии — закрывать страницу не нужно.
               </p>
+              <div class="partners-bar">
+                <img src="logo-rtk.png" alt="ПАО «Ростелеком»" />
+                <div class="partners-divider"></div>
+                <img src="logo-dr.png" alt="Деловая Россия — Свердловское региональное отделение" />
+              </div>
             </div>
           `;
           return;
@@ -349,6 +382,11 @@
               <p class="subtext">
                 Благодарим за участие в голосованиях! Дополнительные материалы по итогам сессии мы опубликуем в канале «${escapeHtml(CFG.SESSION.channelName)}» в MAX.
               </p>
+              <div class="partners-bar">
+                <img src="logo-rtk.png" alt="ПАО «Ростелеком»" />
+                <div class="partners-divider"></div>
+                <img src="logo-dr.png" alt="Деловая Россия — Свердловское региональное отделение" />
+              </div>
             </div>
           `;
           return;
